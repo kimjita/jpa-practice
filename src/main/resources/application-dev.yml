@@ -3,8 +3,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/codeitpractice # 미리 만들어 둔 학습용 DB.
-    username: admin
-    password: q1w2e3r4
+    username: myuser
+    password: rlawlxo4321
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
