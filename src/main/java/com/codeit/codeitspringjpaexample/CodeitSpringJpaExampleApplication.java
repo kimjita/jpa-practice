@@ -14,5 +14,4 @@ public class CodeitSpringJpaExampleApplication {
         // 프로그램 인자를 스프링 설정으로 전달한다. 예: --study.lesson=basic --study.example=01
         SpringApplication.run(CodeitSpringJpaExampleApplication.class, args);
     }
-
 }
