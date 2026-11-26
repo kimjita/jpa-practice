@@ -23,5 +23,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
             nativeQuery = true)
     List<Member> findNativeQueryByUsername(String username);
 
-    Slice<Member> findAllBy(Pageable pageable);
+    Slice<Member> findAllByOrderByMemberIdDesc(Pageable pageable);
+
+    Slice<Member> findAllByMemberIdLessThanOrderByMemberIdDesc(Integer cursor, Pageable pageable);
 }

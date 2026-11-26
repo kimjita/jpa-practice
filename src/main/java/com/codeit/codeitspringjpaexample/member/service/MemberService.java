@@ -42,8 +42,18 @@ public class MemberService {
     }
 
     public Slice<Member> findMembersToSlice(int page, int size) {
-        return memberRepository.findAllBy(PageRequest.of(page, size,
+        return memberRepository.findAllByOrderByMemberIdDesc(PageRequest.of(page, size,
                 Sort.by("memberId").descending()));
+    }
+
+    public Slice<Member> findMembersByCursor(Integer cursor, int size) {
+        PageRequest pageable = PageRequest.of(0, size, Sort.by("memberId").descending());
+
+        if (cursor == null) {
+            return memberRepository.findAllByOrderByMemberIdDesc(pageable);
+        } else {
+            return memberRepository.findAllByMemberIdLessThanOrderByMemberIdDesc(cursor, pageable);
+        }
     }
 
 }

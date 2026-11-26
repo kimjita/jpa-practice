@@ -55,4 +55,9 @@ public class MemberController {
         return ResponseEntity.ok(new SliceResponseDto<>(responses, pageMembers.hasNext()));
     }
 
+    @GetMapping("/cursor")
+    public ResponseEntity getMembersByCursor(@RequestParam(defaultValue = "10") int size,
+                                             @RequestParam(defaultValue = "1") int cursor) {
+
+    }
 }
